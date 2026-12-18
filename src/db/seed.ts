@@ -13,9 +13,11 @@ async function seed(): Promise<void> {
     const chatRepo = new PostgresChatRepository(pool);
 
     const seedUsers = [
-      { id: 'user-alice', username: 'alice', displayName: 'Alice Johnson' },
-      { id: 'user-bob', username: 'bob', displayName: 'Bob Smith' },
-      { id: 'user-charlie', username: 'charlie', displayName: 'Charlie Brown' }
+      { id: 'user-harisankar', username: 'harisankar', displayName: 'Harisankar Sahoo' },
+      { id: 'user-harish', username: 'harish', displayName: 'Harish' },
+      { id: 'user-rajeeb', username: 'rajeeb', displayName: 'Rajeeb' },
+      { id: 'user-priya', username: 'priya', displayName: 'Priya' },
+      { id: 'user-ananya', username: 'ananya', displayName: 'Ananya' }
     ];
 
     for (const u of seedUsers) {
@@ -31,13 +33,19 @@ async function seed(): Promise<void> {
       }
     }
 
-    const directChat = await chatRepo.createOrGetDirectChat(
-      'user-alice',
-      'user-bob',
+    const directChatHarish = await chatRepo.createOrGetDirectChat(
+      'user-harisankar',
+      'user-harish',
       env.AUTO_PROVISION_USERS
     );
 
-    const existingChats = await chatRepo.listUserChats('user-alice');
+    const directChatRajeeb = await chatRepo.createOrGetDirectChat(
+      'user-harisankar',
+      'user-rajeeb',
+      env.AUTO_PROVISION_USERS
+    );
+
+    const existingChats = await chatRepo.listUserChats('user-harisankar');
     const existingGroup = existingChats.find(
       (c) => c.isGroup && c.name === 'Engineering Chat'
     );
@@ -47,16 +55,16 @@ async function seed(): Promise<void> {
       (await chatRepo.createGroupChat(
         {
           name: 'Engineering Chat',
-          creatorId: 'user-alice',
-          memberIds: ['user-bob', 'user-charlie']
+          creatorId: 'user-harisankar',
+          memberIds: ['user-harish', 'user-rajeeb', 'user-priya', 'user-ananya']
         },
         env.AUTO_PROVISION_USERS
       ));
 
     console.log('Seed complete:', {
       users: seedUsers.map((u) => u.id),
-      directChatId: directChat.chat.id,
-      directChatCreated: directChat.created,
+      directChatHarishId: directChatHarish.chat.id,
+      directChatRajeebId: directChatRajeeb.chat.id,
       groupChatId: groupChat.id
     });
   } finally {

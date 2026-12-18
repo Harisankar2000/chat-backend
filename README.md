@@ -25,7 +25,7 @@ cp .env.example .env
 2. Start PostgreSQL and run migrations + seed data:
 
 ```bash
-docker compose up -d
+docker compose up -d --wait
 npm run db:migrate
 npm run db:seed
 ```
@@ -61,8 +61,8 @@ To use a real Firebase project instead of the emulator, unset `FIRESTORE_EMULATO
 
 ```json
 {
-  "userAId": "alice",
-  "userBId": "bob"
+  "userAId": "user-harisankar",
+  "userBId": "user-harish"
 }
 ```
 
@@ -73,7 +73,7 @@ Returns `201` on creation or `200` if the 1:1 chat already exists (order-indepen
   "chatId": "5d29c4c2-...",
   "created": true,
   "isGroup": false,
-  "memberIds": ["alice", "bob"],
+  "memberIds": ["user-harisankar", "user-harish"],
   "createdAt": "2026-12-18T06:50:00.000Z"
 }
 ```
@@ -83,8 +83,8 @@ Returns `201` on creation or `200` if the 1:1 chat already exists (order-indepen
 
 ```json
 {
-  "senderId": "alice",
-  "text": "Hey Bob, welcome!"
+  "senderId": "user-harisankar",
+  "text": "Hey Harish, welcome!"
 }
 ```
 
@@ -100,7 +100,7 @@ Optional query params: `limit` (1-100, default `50`), `order` (`asc` or `desc`, 
 
 ```json
 {
-  "userId": "bob"
+  "userId": "user-harish"
 }
 ```
 
@@ -111,7 +111,7 @@ Updates the `readBy` receipt map on the Firestore message document.
 
 ```json
 {
-  "userId": "bob",
+  "userId": "user-harish",
   "messageId": "m9k2..."
 }
 ```
@@ -119,7 +119,7 @@ Updates the `readBy` receipt map on the Firestore message document.
 Also exposed: `GET /chat/:chatId/lastseen` to inspect last-seen records for the chat.
 
 ### List User Chats
-`GET /user/:userId/chats`
+`GET /user/:userId/chats` (e.g. `/user/user-harisankar/chats`)
 
 Returns all chats the user belongs to along with `memberIds` from PostgreSQL.
 
@@ -151,3 +151,5 @@ TEST_DATABASE_URL="postgres://postgres:postgres@localhost:5432/chat_backend" npm
 npm run typecheck
 npm run build
 ```
+
+Author: Harisankar Sahoo
